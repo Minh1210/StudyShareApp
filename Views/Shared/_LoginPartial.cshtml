@@ -1,0 +1,40 @@
+@using Microsoft.AspNetCore.Identity
+@using StudyShare.Models
+@inject SignInManager<AppUser> SignInManager
+@inject UserManager<AppUser> UserManager
+
+<ul class="navbar-nav app-account-nav">
+    @if (SignInManager.IsSignedIn(User))
+    {
+        var user = await UserManager.GetUserAsync(User);
+        var displayName = user?.FullName ?? User.Identity?.Name ?? "Người dùng";
+
+        <li class="nav-item">
+            <span class="badge rounded-pill app-point-badge">
+                <i class="bi bi-coin me-1"></i>@(user?.Points ?? 0) điểm
+            </span>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link app-account-name" asp-area="User" asp-controller="User" asp-action="Profile" title="@displayName">
+                <i class="bi bi-person-circle me-2"></i>@displayName
+            </a>
+        </li>
+        <li class="nav-item">
+            <form asp-area="" asp-controller="Account" asp-action="Logout" method="post" class="m-0">
+                @Html.AntiForgeryToken()
+                <button type="submit" class="nav-link btn btn-link border-0 app-logout-link">
+                    Đăng xuất
+                </button>
+            </form>
+        </li>
+    }
+    else
+    {
+        <li class="nav-item">
+            <a class="nav-link" asp-controller="Account" asp-action="Login">Đăng nhập</a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link" asp-controller="Account" asp-action="Register">Đăng ký</a>
+        </li>
+    }
+</ul>

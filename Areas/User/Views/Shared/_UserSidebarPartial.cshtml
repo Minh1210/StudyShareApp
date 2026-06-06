@@ -1,0 +1,87 @@
+@model dynamic
+
+@{
+    var currentController = ViewContext.RouteData.Values["Controller"]?.ToString();
+    var currentAction = ViewContext.RouteData.Values["Action"]?.ToString();
+    string fullName = "Thành viên";
+    string email = "";
+
+    try
+    {
+        if (Model != null)
+        {
+            fullName = Model.FullName ?? "Thành viên";
+            email = Model.Email ?? "";
+        }
+    }
+    catch { }
+}
+
+<aside class="app-sidebar-card">
+    <div class="app-sidebar-brand">
+        <h2 class="app-sidebar-logo">StudyShare</h2>
+    </div>
+
+    <div class="app-sidebar-user">
+        <strong title="@fullName">@fullName</strong>
+        <div class="app-sidebar-role">Học viên</div>
+        @if (!string.IsNullOrWhiteSpace(email))
+        {
+            <div class="small text-truncate mt-2" title="@email">@email</div>
+        }
+    </div>
+
+    <nav class="app-sidebar-nav" aria-label="Điều hướng người dùng">
+        <div class="app-sidebar-section">Hồ sơ</div>
+
+        <a asp-area="User" asp-controller="User" asp-action="Profile"
+           class="app-sidebar-link @(currentController == "User" && currentAction == "Profile" ? "active" : "")">
+            <i class="bi bi-person-vcard"></i>
+            <span>Tổng quan hồ sơ</span>
+        </a>
+
+        <a asp-area="User" asp-controller="User" asp-action="Edit"
+           class="app-sidebar-link @(currentController == "User" && currentAction == "Edit" ? "active" : "")">
+            <i class="bi bi-pencil-square"></i>
+            <span>Chỉnh sửa thông tin</span>
+        </a>
+
+        <a asp-area="User" asp-controller="User" asp-action="ChangePassword"
+           class="app-sidebar-link @(currentController == "User" && currentAction == "ChangePassword" ? "active" : "")">
+            <i class="bi bi-shield-lock"></i>
+            <span>Đổi mật khẩu</span>
+        </a>
+
+        <div class="app-sidebar-section">Dữ liệu của bạn</div>
+
+        <a asp-area="User" asp-controller="Document" asp-action="MyDocuments"
+           class="app-sidebar-link @(currentController == "Document" && currentAction == "MyDocuments" ? "active" : "")">
+            <i class="bi bi-file-earmark-arrow-up"></i>
+            <span>Tài liệu đã đăng</span>
+        </a>
+
+        <a asp-area="User" asp-controller="Document" asp-action="SavedDocuments"
+           class="app-sidebar-link @(currentController == "Document" && currentAction == "SavedDocuments" ? "active" : "")">
+            <i class="bi bi-bookmark-heart"></i>
+            <span>Tài liệu đã lưu</span>
+        </a>
+
+        <a asp-area="User" asp-controller="Question" asp-action="MyQuestions"
+           class="app-sidebar-link @(currentController == "Question" && currentAction == "MyQuestions" ? "active" : "")">
+            <i class="bi bi-chat-square-text"></i>
+            <span>Câu hỏi của tôi</span>
+        </a>
+
+        <a asp-area="User" asp-controller="Answer" asp-action="MyAnswers"
+           class="app-sidebar-link @(currentController == "Answer" && currentAction == "MyAnswers" ? "active" : "")">
+            <i class="bi bi-chat-left-text"></i>
+            <span>Câu trả lời của tôi</span>
+        </a>
+
+        <a asp-area="User" asp-controller="User" asp-action="MyViolations"
+           class="app-sidebar-link danger @(currentController == "User" && currentAction == "MyViolations" ? "active" : "")">
+            <i class="bi bi-shield-exclamation"></i>
+            <span>Lịch sử vi phạm</span>
+        </a>
+    </nav>
+</aside>

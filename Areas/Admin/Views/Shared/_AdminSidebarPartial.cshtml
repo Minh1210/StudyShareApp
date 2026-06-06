@@ -1,0 +1,88 @@
+@using Microsoft.AspNetCore.Identity
+@using StudyShare.Models
+@inject UserManager<AppUser> UserManager
+
+@{
+    var currentController = ViewContext.RouteData.Values["Controller"]?.ToString();
+    var currentAction = ViewContext.RouteData.Values["Action"]?.ToString();
+    var currentUser = User.Identity?.IsAuthenticated == true ? await UserManager.GetUserAsync(User) : null;
+    var displayName = currentUser?.FullName ?? User.Identity?.Name ?? "Quản trị viên";
+}
+
+<aside class="app-sidebar-card">
+    <div class="app-sidebar-brand">
+        <h2 class="app-sidebar-logo">StudyShare</h2>
+    </div>
+
+    <div class="app-sidebar-user">
+        <strong title="@displayName">@displayName</strong>
+        <div class="app-sidebar-role">Quản trị viên</div>
+    </div>
+
+    <nav class="app-sidebar-nav" aria-label="Điều hướng quản trị">
+        <a asp-area="Admin" asp-controller="Home" asp-action="Index"
+           class="app-sidebar-link @(currentController == "Home" ? "active" : "")">
+            <i class="bi bi-speedometer2"></i>
+            <span>Dashboard</span>
+        </a>
+
+        <a asp-area="Admin" asp-controller="Document" asp-action="Index"
+           class="app-sidebar-link @(currentController == "Document" ? "active" : "")">
+            <i class="bi bi-file-earmark-text"></i>
+            <span>Tài liệu</span>
+        </a>
+
+        <a asp-area="Admin" asp-controller="Question" asp-action="Index"
+           class="app-sidebar-link @(currentController == "Question" ? "active" : "")">
+            <i class="bi bi-chat-square-text"></i>
+            <span>Thảo luận</span>
+        </a>
+
+        <a asp-area="Admin" asp-controller="Answer" asp-action="Index"
+           class="app-sidebar-link @(currentController == "Answer" ? "active" : "")">
+            <i class="bi bi-chat-left-quote"></i>
+            <span>Bình luận</span>
+        </a>
+
+        <a asp-area="Admin" asp-controller="Category" asp-action="Index"
+           class="app-sidebar-link @(currentController == "Category" ? "active" : "")">
+            <i class="bi bi-tags"></i>
+            <span>Danh mục</span>
+        </a>
+
+        <div class="app-sidebar-section">Thành viên</div>
+
+        <a asp-area="Admin" asp-controller="User" asp-action="Index"
+           class="app-sidebar-link @(currentController == "User" && (currentAction == "Index" || currentAction == "Details") ? "active" : "")">
+            <i class="bi bi-people"></i>
+            <span>Người dùng</span>
+        </a>
+
+        <a asp-area="Admin" asp-controller="User" asp-action="PendingReports"
+           class="app-sidebar-link danger @(currentController == "User" && (currentAction == "PendingReports" || currentAction == "ViewReports") ? "active" : "")">
+            <i class="bi bi-shield-exclamation"></i>
+            <span>Xử lý vi phạm</span>
+        </a>
+
+        @if (User.IsInRole("SuperAdmin"))
+        {
+            <a asp-area="Admin" asp-controller="User" asp-action="ManageRoles"
+               class="app-sidebar-link @(currentAction == "ManageRoles" ? "active" : "")">
+                <i class="bi bi-key"></i>
+                <span>Phân quyền</span>
+            </a>
+        }
+    </nav>
+
+    <div class="app-sidebar-footer">
+        <a asp-area="" asp-controller="Home" asp-action="Index" class="btn btn-link p-0 mb-3 text-warning fw-bold">
+            <i class="bi bi-box-arrow-left me-2"></i>Thoát Admin
+        </a>
+        <form asp-area="" asp-controller="Account" asp-action="Logout" method="post" class="m-0">
+            @Html.AntiForgeryToken()
+            <button type="submit" class="btn btn-link p-0 text-warning fw-bold">
+                <i class="bi bi-power me-2"></i>Đăng xuất
+            </button>
+        </form>
+    </div>
+</aside>
