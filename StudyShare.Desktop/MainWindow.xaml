@@ -1,0 +1,573 @@
+<Window x:Class="StudyShare.Desktop.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:shell="clr-namespace:System.Windows.Shell;assembly=PresentationFramework"
+        mc:Ignorable="d"
+        Title="StudyShare"
+        Width="1180"
+        Height="760"
+        MinWidth="900"
+        MinHeight="620"
+        WindowStartupLocation="CenterScreen"
+        WindowStyle="None"
+        ResizeMode="CanResize"
+        Background="#F4F7FB">
+    <shell:WindowChrome.WindowChrome>
+        <shell:WindowChrome CaptionHeight="0"
+                            ResizeBorderThickness="6"
+                            GlassFrameThickness="0"
+                            CornerRadius="0"
+                            UseAeroCaptionButtons="False" />
+    </shell:WindowChrome.WindowChrome>
+
+    <Window.Resources>
+        <Style x:Key="WindowButton" TargetType="Button">
+            <Setter Property="Width" Value="46" />
+            <Setter Property="Height" Value="46" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="FontSize" Value="16" />
+            <Setter Property="Cursor" Value="Hand" />
+        </Style>
+
+        <Style x:Key="PrimaryButton" TargetType="Button">
+            <Setter Property="Height" Value="36" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="BorderBrush" Value="#2F66E8" />
+            <Setter Property="Background" Value="#2F66E8" />
+            <Setter Property="Foreground" Value="White" />
+            <Setter Property="FontWeight" Value="Bold" />
+            <Setter Property="Cursor" Value="Hand" />
+        </Style>
+
+        <Style x:Key="SecondaryButton" TargetType="Button">
+            <Setter Property="Height" Value="36" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="BorderBrush" Value="#D8E2EF" />
+            <Setter Property="Background" Value="White" />
+            <Setter Property="Foreground" Value="#405168" />
+            <Setter Property="FontWeight" Value="Bold" />
+            <Setter Property="Cursor" Value="Hand" />
+        </Style>
+
+        <Style x:Key="SidebarButton" TargetType="Button">
+            <Setter Property="Height" Value="34" />
+            <Setter Property="Margin" Value="14,2" />
+            <Setter Property="Padding" Value="16,0" />
+            <Setter Property="HorizontalContentAlignment" Value="Left" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="Foreground" Value="#B7C4D8" />
+            <Setter Property="FontWeight" Value="Bold" />
+            <Setter Property="Cursor" Value="Hand" />
+        </Style>
+
+        <Style x:Key="StatCard" TargetType="Border">
+            <Setter Property="Background" Value="White" />
+            <Setter Property="BorderThickness" Value="2" />
+            <Setter Property="Padding" Value="24" />
+            <Setter Property="MinHeight" Value="126" />
+        </Style>
+
+        <Style TargetType="TextBox">
+            <Setter Property="Height" Value="54" />
+            <Setter Property="Padding" Value="16,0" />
+            <Setter Property="BorderBrush" Value="#D8E2EF" />
+            <Setter Property="Background" Value="#F8FAFC" />
+            <Setter Property="VerticalContentAlignment" Value="Center" />
+            <Setter Property="FontSize" Value="16" />
+        </Style>
+
+        <Style TargetType="PasswordBox">
+            <Setter Property="Height" Value="54" />
+            <Setter Property="Padding" Value="16,0" />
+            <Setter Property="BorderBrush" Value="#D8E2EF" />
+            <Setter Property="Background" Value="#F8FAFC" />
+            <Setter Property="VerticalContentAlignment" Value="Center" />
+            <Setter Property="FontSize" Value="16" />
+        </Style>
+    </Window.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="46" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <Border Grid.Row="0" Background="#FFF7F3" BorderBrush="#E7EDF5" BorderThickness="0,0,0,1" MouseLeftButtonDown="TitleBar_MouseLeftButtonDown">
+            <Grid>
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="16,0,0,0">
+                    <Border Width="22" Height="22" Background="White" BorderBrush="#CDD7E5" BorderThickness="1" CornerRadius="3">
+                        <TextBlock Text="SS" Foreground="#2F66E8" FontSize="10" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                    </Border>
+                    <TextBlock x:Name="WindowTitleText" Text="StudyShare - Đăng nhập" Margin="9,0,0,0" VerticalAlignment="Center" Foreground="#111827" />
+                </StackPanel>
+
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                    <Button Content="-" Style="{StaticResource WindowButton}" Click="Minimize_Click" />
+                    <Button Content="□" Style="{StaticResource WindowButton}" Click="Maximize_Click" />
+                    <Button Content="×" Style="{StaticResource WindowButton}" Click="Close_Click" />
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <Grid Grid.Row="1">
+            <Grid x:Name="AuthRoot" Background="#F4F7FB">
+                <Border Width="474"
+                        Padding="49,56"
+                        Background="White"
+                        BorderBrush="#D8E2EF"
+                        BorderThickness="1"
+                        CornerRadius="14"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center">
+                    <Grid>
+                        <StackPanel x:Name="LoginPanel">
+                            <TextBlock Text="Hệ thống chia sẻ tài liệu" FontSize="24" FontWeight="Bold" Foreground="#0B1220" TextAlignment="Center" />
+                            <TextBlock Text="Đăng nhập để tiếp tục" Foreground="#42526B" Margin="0,8,0,34" TextAlignment="Center" />
+
+                            <TextBlock Text="Email" FontWeight="SemiBold" Foreground="#27364D" Margin="0,0,0,8" />
+                            <TextBox x:Name="LoginEmailBox" Margin="0,0,0,18" />
+
+                            <TextBlock Text="Mật khẩu" FontWeight="SemiBold" Foreground="#27364D" Margin="0,0,0,8" />
+                            <PasswordBox x:Name="LoginPasswordBox" Margin="0,0,0,24" />
+
+                            <TextBlock x:Name="LoginErrorText" Foreground="#EF2626" TextWrapping="Wrap" Margin="0,0,0,12" Visibility="Collapsed" />
+
+                            <Button Content="Đăng nhập" Style="{StaticResource PrimaryButton}" Click="Login_Click" />
+                            <Button Content="Thoát" Style="{StaticResource SecondaryButton}" Foreground="#EF2626" BorderBrush="#EF2626" Margin="0,13,0,0" Click="Close_Click" />
+
+                            <TextBlock TextAlignment="Center" Margin="0,24,0,0">
+                                <Run Text="Chưa có tài khoản? " />
+                                <Hyperlink Click="ShowRegister_Click">Đăng ký ngay</Hyperlink>
+                            </TextBlock>
+                        </StackPanel>
+
+                        <StackPanel x:Name="RegisterPanel" Visibility="Collapsed">
+                            <TextBlock Text="Tạo tài khoản mới" FontSize="26" FontWeight="Bold" Foreground="#0B1220" TextAlignment="Center" />
+                            <TextBlock Text="Điền thông tin để đăng ký" Foreground="#42526B" Margin="0,8,0,28" TextAlignment="Center" />
+
+                            <TextBlock Text="Họ và tên *" FontWeight="SemiBold" Foreground="#27364D" Margin="0,0,0,8" />
+                            <TextBox x:Name="RegisterNameBox" Margin="0,0,0,14" />
+
+                            <TextBlock Text="Email *" FontWeight="SemiBold" Foreground="#27364D" Margin="0,0,0,8" />
+                            <TextBox x:Name="RegisterEmailBox" Margin="0,0,0,14" />
+
+                            <TextBlock Text="Mật khẩu *" FontWeight="SemiBold" Foreground="#27364D" Margin="0,0,0,8" />
+                            <PasswordBox x:Name="RegisterPasswordBox" Margin="0,0,0,14" />
+
+                            <TextBlock Text="Xác nhận mật khẩu *" FontWeight="SemiBold" Foreground="#27364D" Margin="0,0,0,8" />
+                            <PasswordBox x:Name="RegisterConfirmPasswordBox" Margin="0,0,0,18" />
+
+                            <TextBlock x:Name="RegisterErrorText" Foreground="#EF2626" TextWrapping="Wrap" Margin="0,0,0,12" Visibility="Collapsed" />
+
+                            <Button Content="Đăng ký" Style="{StaticResource PrimaryButton}" Click="Register_Click" />
+                            <Button Content="Hủy" Style="{StaticResource SecondaryButton}" Margin="0,13,0,0" Click="ShowLogin_Click" />
+                        </StackPanel>
+                    </Grid>
+                </Border>
+            </Grid>
+
+            <Grid x:Name="AppRoot" Visibility="Collapsed" Background="#F4F7FB">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="280" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+
+                <Border Grid.Column="0" Background="#101827" BorderBrush="#D9E2EF" BorderThickness="0,0,1,0">
+                    <DockPanel>
+                        <StackPanel DockPanel.Dock="Top">
+                            <TextBlock Text="StudyShare" Foreground="#68A5FF" FontSize="28" FontWeight="Bold" Margin="30,34,30,32" />
+                            <Border BorderBrush="#D9E2EF" BorderThickness="0,1,0,1" Padding="30,22">
+                                <StackPanel>
+                                    <TextBlock x:Name="CurrentUserNameText" Foreground="White" FontSize="17" FontWeight="Bold" TextTrimming="CharacterEllipsis" />
+                                    <TextBlock x:Name="CurrentUserRoleText" Foreground="#9FB0C7" FontWeight="Bold" FontSize="12" Margin="0,4,0,0" />
+                                </StackPanel>
+                            </Border>
+
+                            <Button Content="Dashboard" Style="{StaticResource SidebarButton}" Click="DashboardNav_Click" />
+                            <Button Content="Thư viện tài liệu" Style="{StaticResource SidebarButton}" Click="DocumentsNav_Click" />
+                            <Button Content="Danh mục" Style="{StaticResource SidebarButton}" Click="CategoriesNav_Click" />
+                            <Button Content="Hỏi đáp" Style="{StaticResource SidebarButton}" Click="QuestionsNav_Click" />
+                            <Button Content="Bảng xếp hạng" Style="{StaticResource SidebarButton}" Click="RankingNav_Click" />
+                            <Button Content="Người dùng" Style="{StaticResource SidebarButton}" Click="UsersNav_Click" />
+                        </StackPanel>
+
+                        <StackPanel DockPanel.Dock="Bottom" Margin="30,0,30,18">
+                            <Button Content="Đăng xuất" Foreground="#F8B56B" Style="{StaticResource SidebarButton}" Margin="0" Click="Logout_Click" />
+                        </StackPanel>
+                    </DockPanel>
+                </Border>
+
+                <Grid Grid.Column="1" Margin="34,28">
+                    <Grid x:Name="DashboardPanel">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="*" />
+                        </Grid.RowDefinitions>
+
+                        <StackPanel Grid.Row="0" Margin="0,0,0,28">
+                            <TextBlock Text="Tổng quan hệ thống" FontSize="30" FontWeight="Bold" Foreground="#050B18" />
+                            <TextBlock x:Name="DashboardSubtitleText" Text="Đây là tình trạng StudyShare hôm nay." Foreground="#2D415E" Margin="0,4,0,0" />
+                        </StackPanel>
+
+                        <UniformGrid Grid.Row="1" Columns="4" Margin="0,0,0,30">
+                            <Border Style="{StaticResource StatCard}" BorderBrush="#2F66E8" Margin="0,0,16,0">
+                                <StackPanel>
+                                    <TextBlock Text="Người dùng" Foreground="#364760" />
+                                    <TextBlock x:Name="TotalUsersText" FontSize="30" FontWeight="Bold" Foreground="Black" Margin="0,14,0,0" />
+                                </StackPanel>
+                            </Border>
+                            <Border Style="{StaticResource StatCard}" BorderBrush="#06946F" Margin="0,0,16,0">
+                                <StackPanel>
+                                    <TextBlock Text="Tài liệu" Foreground="#364760" />
+                                    <TextBlock x:Name="TotalDocsText" FontSize="30" FontWeight="Bold" Foreground="Black" Margin="0,14,0,0" />
+                                </StackPanel>
+                            </Border>
+                            <Border Style="{StaticResource StatCard}" BorderBrush="#EF2626" Margin="0,0,16,0">
+                                <StackPanel>
+                                    <TextBlock Text="Chờ duyệt" Foreground="#364760" />
+                                    <TextBlock x:Name="PendingDocsText" FontSize="30" FontWeight="Bold" Foreground="Black" Margin="0,14,0,0" />
+                                </StackPanel>
+                            </Border>
+                            <Border Style="{StaticResource StatCard}" BorderBrush="#6D35FF">
+                                <StackPanel>
+                                    <TextBlock Text="Hỏi đáp" Foreground="#364760" />
+                                    <TextBlock x:Name="QuestionsText" FontSize="30" FontWeight="Bold" Foreground="Black" Margin="0,14,0,0" />
+                                </StackPanel>
+                            </Border>
+                        </UniformGrid>
+
+                        <Grid Grid.Row="2">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="*" />
+                                <RowDefinition Height="220" />
+                            </Grid.RowDefinitions>
+
+                            <DockPanel Grid.Row="0">
+                                <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,0,0,12">
+                                    <TextBlock Text="Tài liệu chờ duyệt" FontSize="21" FontWeight="Bold" Foreground="Black" VerticalAlignment="Center" />
+                                    <Button Content="Làm mới" Width="96" Margin="18,0,0,0" Style="{StaticResource SecondaryButton}" Click="Refresh_Click" />
+                                    <Button Content="Duyệt tài liệu đang chọn" Width="170" Margin="10,0,0,0" Style="{StaticResource PrimaryButton}" Click="ApproveSelectedDocument_Click" />
+                                </StackPanel>
+
+                                <DataGrid x:Name="PendingDocsGrid" AutoGenerateColumns="False" IsReadOnly="True" SelectionMode="Single" Background="White" BorderBrush="#9AA6B5">
+                                    <DataGrid.Columns>
+                                        <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="70" />
+                                        <DataGridTextColumn Header="Tài liệu" Binding="{Binding Title}" Width="*" />
+                                        <DataGridTextColumn Header="Tác giả" Binding="{Binding AuthorName}" Width="160" />
+                                        <DataGridTextColumn Header="Danh mục" Binding="{Binding CategoryName}" Width="150" />
+                                        <DataGridTextColumn Header="Ngày tải" Binding="{Binding UploadDate, StringFormat=dd/MM/yyyy}" Width="110" />
+                                    </DataGrid.Columns>
+                                </DataGrid>
+                            </DockPanel>
+
+                            <DockPanel Grid.Row="1" Margin="0,24,0,0">
+                                <TextBlock DockPanel.Dock="Top" Text="Thành viên tiêu biểu" FontSize="21" FontWeight="Bold" Foreground="Black" Margin="0,0,0,12" />
+                                <DataGrid x:Name="TopUsersGrid" AutoGenerateColumns="False" IsReadOnly="True" Background="White" BorderBrush="#9AA6B5">
+                                    <DataGrid.Columns>
+                                        <DataGridTextColumn Header="Họ tên" Binding="{Binding FullName}" Width="*" />
+                                        <DataGridTextColumn Header="Email" Binding="{Binding Email}" Width="220" />
+                                        <DataGridTextColumn Header="Vai trò" Binding="{Binding Role}" Width="120" />
+                                        <DataGridTextColumn Header="Điểm" Binding="{Binding Points}" Width="90" />
+                                    </DataGrid.Columns>
+                                </DataGrid>
+                            </DockPanel>
+                        </Grid>
+                    </Grid>
+
+                    <Grid x:Name="DocumentsPanel" Visibility="Collapsed">
+                        <DockPanel>
+                            <StackPanel DockPanel.Dock="Top" Margin="0,0,0,16">
+                                <TextBlock Text="Thư viện tài liệu" FontSize="30" FontWeight="Bold" Foreground="#050B18" />
+                                <TextBlock Text="Danh sách tài liệu đã được duyệt trong hệ thống." Foreground="#2D415E" Margin="0,4,0,0" />
+                                
+                                <Grid Margin="0,12,0,0">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <TextBox x:Name="DocSearchBox" Grid.Column="0" Height="36" Padding="8,0" FontSize="14" VerticalAlignment="Center" KeyDown="DocSearchBox_KeyDown" />
+                                    <Button Content="Tìm kiếm" Grid.Column="1" Width="90" Height="36" Margin="8,0,0,0" Style="{StaticResource SecondaryButton}" Click="DocSearch_Click" />
+                                    <Button Content="Tải lên tài liệu" Grid.Column="2" Width="120" Height="36" Margin="8,0,0,0" Style="{StaticResource PrimaryButton}" Click="UploadDoc_Click" />
+                                    <Button Content="Tải xuống tệp" Grid.Column="3" Width="120" Height="36" Margin="8,0,0,0" Style="{StaticResource PrimaryButton}" Background="#06946F" BorderBrush="#06946F" Click="DownloadDoc_Click" />
+                                    <Button Content="Xóa tài liệu" Grid.Column="4" Width="90" Height="36" Margin="8,0,0,0" Style="{StaticResource SecondaryButton}" Foreground="#EF2626" BorderBrush="#EF2626" Click="DeleteDoc_Click" />
+                                </Grid>
+                            </StackPanel>
+
+                            <DataGrid x:Name="ApprovedDocsGrid" AutoGenerateColumns="False" IsReadOnly="True" SelectionMode="Single" Background="White" BorderBrush="#9AA6B5">
+                                <DataGrid.Columns>
+                                    <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="70" />
+                                    <DataGridTextColumn Header="Tài liệu" Binding="{Binding Title}" Width="*" />
+                                    <DataGridTextColumn Header="Tác giả" Binding="{Binding AuthorName}" Width="170" />
+                                    <DataGridTextColumn Header="Danh mục" Binding="{Binding CategoryName}" Width="160" />
+                                    <DataGridTextColumn Header="Lượt tải" Binding="{Binding DownloadCount}" Width="100" />
+                                    <DataGridTextColumn Header="Ngày tải" Binding="{Binding UploadDate, StringFormat=dd/MM/yyyy}" Width="110" />
+                                </DataGrid.Columns>
+                            </DataGrid>
+                        </DockPanel>
+                    </Grid>
+
+                    <Grid x:Name="CategoriesPanel" Visibility="Collapsed">
+                        <DockPanel>
+                            <StackPanel DockPanel.Dock="Top" Margin="0,0,0,16">
+                                <TextBlock Text="Quản lý danh mục" FontSize="30" FontWeight="Bold" Foreground="#050B18" />
+                                <TextBlock Text="Quản lý các danh mục tài liệu của StudyShare." Foreground="#2D415E" Margin="0,4,0,0" />
+                                
+                                <StackPanel Orientation="Horizontal" Margin="0,12,0,0">
+                                    <Button Content="Thêm danh mục" Width="140" Height="36" Style="{StaticResource PrimaryButton}" Click="AddCategory_Click" />
+                                    <Button Content="Sửa danh mục" Width="140" Height="36" Margin="8,0,0,0" Style="{StaticResource PrimaryButton}" Background="#06946F" BorderBrush="#06946F" Click="EditCategory_Click" />
+                                    <Button Content="Xóa danh mục" Width="140" Height="36" Margin="8,0,0,0" Style="{StaticResource SecondaryButton}" Foreground="#EF2626" BorderBrush="#EF2626" Click="DeleteCategory_Click" />
+                                </StackPanel>
+                            </StackPanel>
+
+                            <DataGrid x:Name="CategoriesGrid" AutoGenerateColumns="False" IsReadOnly="True" SelectionMode="Single" Background="White" BorderBrush="#9AA6B5">
+                                <DataGrid.Columns>
+                                    <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="80" />
+                                    <DataGridTextColumn Header="Tên danh mục" Binding="{Binding Name}" Width="250" />
+                                    <DataGridTextColumn Header="Mô tả" Binding="{Binding Description}" Width="*" />
+                                    <DataGridTextColumn Header="Số tài liệu" Binding="{Binding DocumentCount}" Width="120" />
+                                </DataGrid.Columns>
+                            </DataGrid>
+                        </DockPanel>
+                    </Grid>
+
+                    <Grid x:Name="QuestionsPanel" Visibility="Collapsed">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="2*" />
+                            <ColumnDefinition Width="3*" />
+                        </Grid.ColumnDefinitions>
+                        
+                        <DockPanel Grid.Column="0" Margin="0,0,16,0">
+                            <StackPanel DockPanel.Dock="Top" Margin="0,0,0,12">
+                                <TextBlock Text="Diễn đàn Hỏi đáp" FontSize="26" FontWeight="Bold" Foreground="#050B18" />
+                                <TextBox x:Name="QuestionSearchBox" Height="36" Margin="0,8,0,0" Padding="8,0" FontSize="14" KeyDown="QuestionSearchBox_KeyDown" />
+                                <Grid Margin="0,8,0,0">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="*" />
+                                    </Grid.ColumnDefinitions>
+                                    <Button Content="Tìm kiếm" Grid.Column="0" Height="32" Margin="0,0,4,0" Style="{StaticResource SecondaryButton}" Click="QuestionSearch_Click" />
+                                    <Button Content="Đặt câu hỏi mới" Grid.Column="1" Height="32" Margin="4,0,0,0" Style="{StaticResource PrimaryButton}" Click="AskQuestion_Click" />
+                                </Grid>
+                            </StackPanel>
+                            
+                            <ListBox x:Name="QuestionsListBox" SelectionChanged="QuestionsListBox_SelectionChanged" Background="White" BorderBrush="#9AA6B5" ScrollViewer.VerticalScrollBarVisibility="Auto">
+                                <ListBox.ItemTemplate>
+                                    <DataTemplate>
+                                        <Border BorderBrush="#E7EDF5" BorderThickness="0,0,0,1" Padding="12,8">
+                                            <StackPanel>
+                                                <TextBlock Text="{Binding Content}" FontWeight="SemiBold" FontSize="14" TextWrapping="Wrap" MaxHeight="60" TextTrimming="WordEllipsis" />
+                                                <Grid Margin="0,4,0,0">
+                                                    <TextBlock Text="{Binding AuthorName}" FontSize="11" Foreground="#64748B" HorizontalAlignment="Left" />
+                                                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                                                        <TextBlock Text="{Binding AnswerCount}" FontSize="11" FontWeight="Bold" Foreground="#2F66E8" />
+                                                        <TextBlock Text=" câu trả lời" FontSize="11" Foreground="#64748B" />
+                                                    </StackPanel>
+                                                </Grid>
+                                            </StackPanel>
+                                        </Border>
+                                    </DataTemplate>
+                                </ListBox.ItemTemplate>
+                            </ListBox>
+                        </DockPanel>
+                        
+                        <Border Grid.Column="1" Background="White" BorderBrush="#D8E2EF" BorderThickness="1" Padding="16">
+                            <DockPanel>
+                                <Grid x:Name="QuestionDetailsContainer" Visibility="Collapsed">
+                                    <DockPanel>
+                                        <StackPanel DockPanel.Dock="Top">
+                                            <Grid>
+                                                <StackPanel>
+                                                    <TextBlock Text="CÂU HỎI CHUYÊN ĐỀ" FontSize="11" FontWeight="Bold" Foreground="#2F66E8" />
+                                                    <TextBlock x:Name="SelectedQuestionAuthorText" Text="Người đăng: ..." FontSize="12" Foreground="#64748B" Margin="0,2,0,0" />
+                                                    <TextBlock x:Name="SelectedQuestionDateText" Text="Đăng lúc: ..." FontSize="11" Foreground="#94A3B8" Margin="0,1,0,8" />
+                                                </StackPanel>
+                                                <Button x:Name="DeleteQuestionBtn" Content="Xóa câu hỏi" Width="90" Height="28" HorizontalAlignment="Right" VerticalAlignment="Top" Style="{StaticResource SecondaryButton}" Foreground="#EF2626" BorderBrush="#EF2626" Click="DeleteQuestion_Click" />
+                                            </Grid>
+                                            
+                                            <Border Background="#F8FAFC" Padding="12" CornerRadius="6" Margin="0,0,0,16">
+                                                <TextBlock x:Name="SelectedQuestionContentText" Text="Nội dung chi tiết..." FontSize="15" TextWrapping="Wrap" />
+                                            </Border>
+                                            
+                                            <TextBlock Text="Các câu trả lời" FontSize="16" FontWeight="Bold" Foreground="#0B1220" Margin="0,0,0,8" />
+                                        </StackPanel>
+                                        
+                                        <StackPanel DockPanel.Dock="Bottom" Margin="0,12,0,0">
+                                            <TextBlock Text="Viết câu trả lời của bạn *" FontWeight="SemiBold" Margin="0,0,0,4" />
+                                            <Grid>
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="*" />
+                                                    <ColumnDefinition Width="Auto" />
+                                                </Grid.ColumnDefinitions>
+                                                <TextBox x:Name="AnswerInputBox" Height="36" Padding="8,0" FontSize="13" />
+                                                <Button Content="Gửi đi" Grid.Column="1" Width="70" Height="36" Margin="8,0,0,0" Style="{StaticResource PrimaryButton}" Click="SubmitAnswer_Click" />
+                                            </Grid>
+                                        </StackPanel>
+                                        
+                                        <ListBox x:Name="AnswersListBox" Background="Transparent" BorderThickness="0" ScrollViewer.VerticalScrollBarVisibility="Auto">
+                                            <ListBox.ItemTemplate>
+                                                <DataTemplate>
+                                                    <Border BorderBrush="#E2E8F0" BorderThickness="0,0,0,1" Padding="0,8" Margin="0,0,0,6">
+                                                        <DockPanel>
+                                                            <Button Content="Xóa" DockPanel.Dock="Right" Width="40" Height="22" FontSize="10" Style="{StaticResource SecondaryButton}" Foreground="#EF2626" BorderBrush="#EF2626" Click="DeleteAnswer_Click" Tag="{Binding Id}" />
+                                                            <StackPanel>
+                                                                <Grid>
+                                                                    <TextBlock Text="{Binding AuthorName}" FontWeight="SemiBold" FontSize="12" Foreground="#334155" />
+                                                                    <TextBlock Text="{Binding CreatedAt, StringFormat='dd/MM/yyyy HH:mm'}" FontSize="10" Foreground="#94A3B8" Margin="100,0,0,0" />
+                                                                </Grid>
+                                                                <TextBlock Text="{Binding Content}" FontSize="13" TextWrapping="Wrap" Margin="0,4,0,0" />
+                                                            </StackPanel>
+                                                        </DockPanel>
+                                                    </Border>
+                                                </DataTemplate>
+                                            </ListBox.ItemTemplate>
+                                        </ListBox>
+                                    </DockPanel>
+                                </Grid>
+                                
+                                <Grid x:Name="NoQuestionSelectedContainer" Visibility="Visible">
+                                    <TextBlock Text="Chọn một câu hỏi bên trái để xem chi tiết và trả lời." HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="#94A3B8" FontSize="14" />
+                                </Grid>
+                            </DockPanel>
+                        </Border>
+                    </Grid>
+
+                    <Grid x:Name="RankingPanel" Visibility="Collapsed">
+                        <DockPanel>
+                            <StackPanel DockPanel.Dock="Top" Margin="0,0,0,16">
+                                <TextBlock Text="Bảng xếp hạng học viên" FontSize="30" FontWeight="Bold" Foreground="#050B18" />
+                                <TextBlock Text="Vinh danh các thành viên có đóng góp tích cực nhất cho hệ thống." Foreground="#2D415E" Margin="0,4,0,0" />
+                            </StackPanel>
+
+                            <DataGrid x:Name="RankingsGrid" AutoGenerateColumns="False" IsReadOnly="True" Background="White" BorderBrush="#9AA6B5">
+                                <DataGrid.Columns>
+                                    <DataGridTextColumn Header="Hạng" Binding="{Binding Index}" Width="80" />
+                                    <DataGridTextColumn Header="Họ tên" Binding="{Binding FullName}" Width="*" />
+                                    <DataGridTextColumn Header="Email" Binding="{Binding Email}" Width="300" />
+                                    <DataGridTextColumn Header="Điểm tích lũy" Binding="{Binding Points}" Width="150" />
+                                </DataGrid.Columns>
+                            </DataGrid>
+                        </DockPanel>
+                    </Grid>
+
+                    <Grid x:Name="UsersPanel" Visibility="Collapsed">
+                        <DockPanel>
+                            <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,0,0,16">
+                                <StackPanel>
+                                    <TextBlock Text="Người dùng" FontSize="30" FontWeight="Bold" Foreground="#050B18" />
+                                    <TextBlock Text="Quản lý trạng thái tài khoản trong app desktop." Foreground="#2D415E" Margin="0,4,0,0" />
+                                </StackPanel>
+                                <Button Content="Khóa / mở khóa user đang chọn" Width="210" Margin="28,6,0,0" Style="{StaticResource PrimaryButton}" Click="ToggleSelectedUserBan_Click" />
+                            </StackPanel>
+
+                            <DataGrid x:Name="UsersGrid" AutoGenerateColumns="False" IsReadOnly="True" SelectionMode="Single" Background="White" BorderBrush="#9AA6B5">
+                                <DataGrid.Columns>
+                                    <DataGridTextColumn Header="Họ tên" Binding="{Binding FullName}" Width="*" />
+                                    <DataGridTextColumn Header="Email" Binding="{Binding Email}" Width="240" />
+                                    <DataGridTextColumn Header="Vai trò" Binding="{Binding Role}" Width="120" />
+                                    <DataGridTextColumn Header="Điểm" Binding="{Binding Points}" Width="90" />
+                                    <DataGridTextColumn Header="Vi phạm" Binding="{Binding WarningCount}" Width="90" />
+                                    <DataGridTextColumn Header="Trạng thái" Binding="{Binding Status}" Width="110" />
+                                </DataGrid.Columns>
+                            </DataGrid>
+                        </DockPanel>
+                    </Grid>
+                </Grid>
+
+                <!-- Modals Overlay -->
+                <Grid x:Name="UploadDocOverlay" Visibility="Collapsed" Background="#80000000" Grid.ColumnSpan="2" Panel.ZIndex="100">
+                    <Border Width="450" Height="420" Background="White" BorderThickness="1" BorderBrush="#D8E2EF" CornerRadius="8" HorizontalAlignment="Center" VerticalAlignment="Center" Padding="24">
+                        <StackPanel>
+                            <TextBlock Text="Tải lên tài liệu mới" FontSize="20" FontWeight="Bold" Margin="0,0,0,18" />
+                            
+                            <TextBlock Text="Tiêu đề *" FontWeight="SemiBold" Margin="0,0,0,4" />
+                            <TextBox x:Name="UploadTitleBox" Height="36" Margin="0,0,0,12" Padding="8,0" FontSize="14" />
+                            
+                            <TextBlock Text="Mô tả" FontWeight="SemiBold" Margin="0,0,0,4" />
+                            <TextBox x:Name="UploadDescBox" Height="36" Margin="0,0,0,12" Padding="8,0" FontSize="14" />
+                            
+                            <TextBlock Text="Danh mục *" FontWeight="SemiBold" Margin="0,0,0,4" />
+                            <ComboBox x:Name="UploadCategoryCombo" Height="36" Margin="0,0,0,12" DisplayMemberPath="Name" SelectedValuePath="Id" />
+                            
+                            <TextBlock Text="Chọn tệp *" FontWeight="SemiBold" Margin="0,0,0,4" />
+                            <Grid Margin="0,0,0,20">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <TextBox x:Name="UploadFilePathBox" Height="36" IsReadOnly="True" Padding="8,0" FontSize="12" />
+                                <Button Content="Chọn file" Grid.Column="1" Width="80" Margin="8,0,0,0" Style="{StaticResource SecondaryButton}" Height="36" Click="SelectFile_Click" />
+                            </Grid>
+                            
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <Button Content="Hủy bỏ" Grid.Column="0" Margin="0,0,6,0" Style="{StaticResource SecondaryButton}" Click="CloseUploadOverlay_Click" />
+                                <Button Content="Tải lên" Grid.Column="1" Margin="6,0,0,0" Style="{StaticResource PrimaryButton}" Click="SubmitUpload_Click" />
+                            </Grid>
+                        </StackPanel>
+                    </Border>
+                </Grid>
+
+                <Grid x:Name="CategoryOverlay" Visibility="Collapsed" Background="#80000000" Grid.ColumnSpan="2" Panel.ZIndex="100">
+                    <Border Width="400" Height="300" Background="White" BorderThickness="1" BorderBrush="#D8E2EF" CornerRadius="8" HorizontalAlignment="Center" VerticalAlignment="Center" Padding="24">
+                        <StackPanel>
+                            <TextBlock x:Name="CategoryTitleText" Text="Thêm danh mục mới" FontSize="20" FontWeight="Bold" Margin="0,0,0,18" />
+                            
+                            <TextBlock Text="Tên danh mục *" FontWeight="SemiBold" Margin="0,0,0,4" />
+                            <TextBox x:Name="CategoryNameBox" Height="36" Margin="0,0,0,12" Padding="8,0" FontSize="14" />
+                            
+                            <TextBlock Text="Mô tả" FontWeight="SemiBold" Margin="0,0,0,4" />
+                            <TextBox x:Name="CategoryDescBox" Height="36" Margin="0,0,0,20" Padding="8,0" FontSize="14" />
+                            
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <Button Content="Hủy bỏ" Grid.Column="0" Margin="0,0,6,0" Style="{StaticResource SecondaryButton}" Click="CloseCategoryOverlay_Click" />
+                                <Button Content="Lưu lại" Grid.Column="1" Margin="6,0,0,0" Style="{StaticResource PrimaryButton}" Click="SubmitCategory_Click" />
+                            </Grid>
+                        </StackPanel>
+                    </Border>
+                </Grid>
+
+                <Grid x:Name="AskQuestionOverlay" Visibility="Collapsed" Background="#80000000" Grid.ColumnSpan="2" Panel.ZIndex="100">
+                    <Border Width="450" Height="240" Background="White" BorderThickness="1" BorderBrush="#D8E2EF" CornerRadius="8" HorizontalAlignment="Center" VerticalAlignment="Center" Padding="24">
+                        <StackPanel>
+                            <TextBlock Text="Đặt câu hỏi mới" FontSize="20" FontWeight="Bold" Margin="0,0,0,18" />
+                            
+                            <TextBlock Text="Nội dung câu hỏi *" FontWeight="SemiBold" Margin="0,0,0,4" />
+                            <TextBox x:Name="NewQuestionBox" Height="54" TextWrapping="Wrap" Margin="0,0,0,20" Padding="8" FontSize="14" VerticalContentAlignment="Top" AcceptsReturn="True" />
+                            
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <Button Content="Hủy bỏ" Grid.Column="0" Margin="0,0,6,0" Style="{StaticResource SecondaryButton}" Click="CloseAskQuestionOverlay_Click" />
+                                <Button Content="Đăng câu hỏi" Grid.Column="1" Margin="6,0,0,0" Style="{StaticResource PrimaryButton}" Click="SubmitQuestion_Click" />
+                            </Grid>
+                        </StackPanel>
+                    </Border>
+                </Grid>
+            </Grid>
+
+            <Border x:Name="LoadingOverlay" Background="#F4F7FB">
+                <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+                    <TextBlock Text="StudyShare" Foreground="#2F66E8" FontSize="34" FontWeight="Bold" HorizontalAlignment="Center" />
+                    <TextBlock x:Name="LoadingText" Text="Đang khởi động dữ liệu..." Foreground="#52647C" FontSize="16" Margin="0,12,0,0" HorizontalAlignment="Center" />
+                </StackPanel>
+            </Border>
+        </Grid>
+    </Grid>
+</Window>

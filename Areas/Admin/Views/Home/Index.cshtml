@@ -1,0 +1,172 @@
+@model StudyShare.ViewModels.AdminDashboardViewModel
+
+@{
+    ViewData["Title"] = "Tổng quan hệ thống";
+}
+
+<div class="app-dashboard">
+    <div class="row g-4 app-admin-layout">
+        <div class="col-xl-3 col-lg-4 app-sidebar-column">
+            @await Html.PartialAsync("_AdminSidebarPartial")
+        </div>
+
+        <div class="col-xl-9 col-lg-8">
+            <div class="app-page-heading">
+                <h1>Tổng quan hệ thống</h1>
+                <p>Xin chào Admin! Đây là tình trạng StudyShare hôm nay.</p>
+            </div>
+
+            <div class="row g-3 mb-4">
+                <div class="col-md-6 col-xl-3">
+                    <div class="app-stat-card h-100" style="--stat-border: var(--app-blue);">
+                        <div class="stat-label">Người dùng</div>
+                        <p class="stat-value">@Model.TotalUsers</p>
+                        <div class="stat-note">@Model.BannedUsers tài khoản khóa</div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-xl-3">
+                    <div class="app-stat-card h-100" style="--stat-border: var(--app-green);">
+                        <div class="stat-label">Tài liệu đã duyệt</div>
+                        <p class="stat-value">@Model.ApprovedDocuments</p>
+                        <div class="stat-note">Tổng cộng @Model.TotalDocuments tài liệu</div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-xl-3">
+                    <div class="app-stat-card h-100" style="--stat-border: var(--app-danger);">
+                        <div class="stat-label">Đang chờ duyệt</div>
+                        <p class="stat-value">@Model.PendingDocuments</p>
+                        <div class="stat-note">
+                            <a asp-area="Admin" asp-controller="Document" asp-action="Index">Xử lý ngay</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-xl-3">
+                    <div class="app-stat-card h-100" style="--stat-border: var(--app-purple);">
+                        <div class="stat-label">Hỏi & đáp</div>
+                        <p class="stat-value">@Model.TotalQuestions</p>
+                        <div class="stat-note">@Model.TotalAnswers câu trả lời</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="app-data-panel-header">
+                <h2 class="app-data-panel-title">Tài liệu chờ duyệt gần đây</h2>
+                <span class="badge text-bg-light border">@DateTime.Now.ToString("HH:mm, dd/MM/yyyy")</span>
+            </div>
+
+            <div class="app-table-wrap mb-4">
+                @if (Model.RecentPendingDocs.Any())
+                {
+                    <table class="app-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Tài liệu</th>
+                                <th>Tác giả</th>
+                                <th>Danh mục</th>
+                                <th>Ngày tải</th>
+                                <th>Hành động</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var doc in Model.RecentPendingDocs.Take(8))
+                            {
+                                <tr>
+                                    <td>@doc.Id</td>
+                                    <td>@doc.Title</td>
+                                    <td>@doc.AuthorName</td>
+                                    <td>@doc.CategoryName</td>
+                                    <td>@doc.UploadDate.ToString("dd/MM/yyyy")</td>
+                                    <td>
+                                        <a asp-area="Admin" asp-controller="Document" asp-action="Review" asp-route-id="@doc.Id"
+                                           class="btn btn-sm btn-primary">
+                                            Duyệt
+                                        </a>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                }
+                else
+                {
+                    <div class="app-empty-state">
+                        Không còn tài liệu nào cần phê duyệt.
+                    </div>
+                }
+            </div>
+
+            <div class="row g-4">
+                <div class="col-xl-6">
+                    <div class="app-data-panel">
+                        <div class="p-3 border-bottom d-flex align-items-center justify-content-between">
+                            <h3 class="h5 m-0 fw-bold">Thành viên tiêu biểu</h3>
+                            <a asp-area="Admin" asp-controller="User" asp-action="Index" class="btn btn-sm btn-outline-primary">Tất cả</a>
+                        </div>
+
+                        @if (Model.TopUsers.Any())
+                        {
+                            <div class="app-table-wrap border-0">
+                                <table class="app-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Thành viên</th>
+                                            <th class="text-end">Điểm</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        @foreach (var user in Model.TopUsers)
+                                        {
+                                            var initial = !string.IsNullOrWhiteSpace(user.FullName) ? user.FullName.Substring(0, 1).ToUpper() : "?";
+                                            <tr>
+                                                <td>
+                                                    <span class="avatar-circle me-2">@initial</span>
+                                                    <span class="fw-bold">@user.FullName</span>
+                                                    <span class="text-muted d-block ms-5">@user.Email</span>
+                                                </td>
+                                                <td class="text-end fw-bold">@user.Points.ToString("N0")</td>
+                                            </tr>
+                                        }
+                                    </tbody>
+                                </table>
+                            </div>
+                        }
+                        else
+                        {
+                            <div class="app-empty-state">Chưa có dữ liệu xếp hạng.</div>
+                        }
+                    </div>
+                </div>
+
+                <div class="col-xl-6">
+                    <div class="app-data-panel">
+                        <div class="p-3 border-bottom">
+                            <h3 class="h5 m-0 fw-bold">Tóm tắt nội dung</h3>
+                        </div>
+                        <div class="p-3">
+                            <div class="d-flex justify-content-between py-2 border-bottom">
+                                <span>Danh mục</span>
+                                <strong>@Model.TotalCategories</strong>
+                            </div>
+                            <div class="d-flex justify-content-between py-2 border-bottom">
+                                <span>Tổng tài liệu</span>
+                                <strong>@Model.TotalDocuments</strong>
+                            </div>
+                            <div class="d-flex justify-content-between py-2 border-bottom">
+                                <span>Câu hỏi</span>
+                                <strong>@Model.TotalQuestions</strong>
+                            </div>
+                            <div class="d-flex justify-content-between py-2">
+                                <span>Câu trả lời</span>
+                                <strong>@Model.TotalAnswers</strong>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
